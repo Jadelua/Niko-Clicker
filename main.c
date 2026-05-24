@@ -66,6 +66,9 @@ int main(int argc, char** argv) {
         SDL_Color white = {255, 255, 255, 255};
         SDL_Surface* textSurface = TTF_RenderText_Solid(font, countStr, white);
 
+        if (textTexture != NULL) {
+            SDL_DestroyTexture(textTexture);
+        }
         textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
         SDL_Rect textDest = {winW - 100, 200, 50, 80};
         SDL_FreeSurface(textSurface);
